@@ -1,0 +1,501 @@
+%  -*- coding: utf-8 -*-
+% Time-stamp: <rauzydim_v2.tex  31 jan 2025 11:07:42>
+
+\documentclass[a4paper,10pt]{article}
+\usepackage[english]{babel}
+
+\usepackage[utf8]{inputenc}     % Encoding of the file
+\usepackage{a4wide}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+% For commands \coloneqq (symbol :=) and \vcentcolon (symbol :)
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows,automata,shapes,shapes.geometric}
+\usepackage{hyperref}
+\usepackage{xcolor} 
+
+
+
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+% Macros
+% Empty set
+\renewcommand{\emptyset}{\varnothing}
+% Empty word
+\newcommand{\emptyword}[0]{\lambda}
+% Transitions
+\newcommand{\trans}[1]{\mathchoice{\xrightarrow{#1}}{\xrightarrow{\smash{\lower1pt\hbox{$\scriptstyle #1$}}}}{\xrightarrow{#1}}{\xrightarrow{#1}}}
+% Notes
+\newcommand{\note}[1]{\textbf{\textcolor{magenta}{#1}}}
+% Labels
+\newcommand{\labelb}[0]{\Lambda}
+\newcommand{\labeli}[0]{\Lambda_0}
+\newcommand{\labelo}[0]{\Lambda_1}
+
+% \newcommand{\B}{\B}
+\newcommand{\B}[0]{\mathbb{B}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+
+% \newcommand{\statementsharp}
+% {For every  $α$ and $ε$ such that $0 ⩽ α ⩽ 1/2$ and $ε >0$
+%   there exist  $x,x'∈\B^ℕ$ such that
+%   \[
+%   \ugammar(x) = \ogammar(x) = \ubetar(x) = \obetar(x) = \ugammar(x') =
+%   \ogammar(x') = \ubetar(x') = \obetar(x') = α,\]
+%   \[ 2α + ε\unh(x) = \onh(x) ⩽ 2α + ε\qquad 
+% \text{  and }\qquad
+%   \unh(x') = \onh(x') = \entropyprob(α),
+%   \]
+%   }
+
+
+% Entropies
+% Non-aligned and Aligned entropy
+
+
+\newcommand{\ahl}[0]{ah_\ell}
+\newcommand{\oah}[0]{\overline{ah}}
+\newcommand{\oahl}[0]{\overline{ah}_\ell}
+\newcommand{\uah}[0]{\underline{ah}}
+\newcommand{\uahl}[0]{\underline{ah}_\ell}
+
+\newcommand{\nhl}[0]{h_\ell}
+\newcommand{\onh}[0]{\overline{h}}
+\newcommand{\onhl}[0]{\overline{h}_\ell}
+\newcommand{\unh}[0]{\underline{h}}
+\newcommand{\unhl}[0]{\underline{h}_\ell}
+
+
+\newcommand{\FSM}[0]{ℳ}
+
+
+% Aligned occurences
+\newcommand{\alocc}[2]{|\!|#1|\!|_{#2}}
+% Ocurrences
+\newcommand{\occ}[2]{|#1|_{#2}}
+
+
+% % Compression ratios
+% \newcommand{\orho}[0]{\cmdkl{{\bar{\rho}}}}
+% \newcommand{\urho}[0]{\cmdkl{\underline{\rho}}}
+% \newcommand{\orhoC}[0]{\cmdkl{\bar{\rho}_C}}
+% \newcommand{\urhoC}[0]{\cmdkl{\underline{\rho}_C}}
+
+% \newcommand{\orhod}[0]{\cmdkl{{\bar{\rho}^{\rm d}}}}
+% \newcommand{\urhod}[0]{\cmdkl{\underline{\rho}^{\rm d}}}
+% \newcommand{\orhof}[0]{\cmdkl{{\bar{\rho}^{\rm f}}}}
+% \newcommand{\urhof}[0]{\cmdkl{\underline{\rho}^{\rm f}}}
+
+
+\newcommand{\entropyprob}[0]{\mathfrak{h}}
+
+% Dimensions
+\newcommand{\odim}[0]{\overline{\operatorname{dim}}}
+\newcommand{\udim}[0]{\underline{\operatorname{dim}}}
+
+% Conditional entropy
+\newcommand{\ohc}[0]{\overline{hc}}
+\newcommand{\uhc}[0]{\underline{hc}}
+
+
+% % Cumulative log-loss rate
+% \newcommand{\llr}[0]{\cmdkl{\xi}}
+% \newcommand{\llrpi}[0]{\cmdkl{\xi_\pi}}
+% \newcommand{\ollr}[0]{\cmdkl{\overline{\xi}}}
+% \newcommand{\ullr}[0]{\cmdkl{\underline{\xi}}}
+% Rauzy's definitions
+\newcommand{\betar}[0]{\beta}
+\newcommand{\betarl}[0]{\beta_\ell}
+\newcommand{\obetar}[0]{\overline{\beta}}
+\newcommand{\obetarl}[0]{\overline{\beta_\ell}}
+\newcommand{\ubetar}[0]{\underline{\beta}}
+\newcommand{\ubetarl}[0]{\underline{\beta_\ell}}
+\newcommand{\gammar}[0]{\gamma}
+\newcommand{\gammarl}[0]{\gamma_\ell}
+\newcommand{\gammark}[0]{\gamma_k}
+\newcommand{\gammarf}[0]{\gamma_f}
+\newcommand{\ogammar}[0]{\overline{\gamma}}
+\newcommand{\ogammarl}[0]{\overline{\gamma_\ell}}
+\newcommand{\ugammar}[0]{\underline{\gamma}}
+\newcommand{\ugammarl}[0]{\underline{\gamma_\ell}}
+\newcommand{\shift}[0]{w}
+
+% Cumulative log-loss rate
+\newcommand{\llr}[0]{\xi}
+\newcommand{\llrpi}[0]{\xi_\pi}
+\newcommand{\ollr}[0]{\overline{\xi}}
+\newcommand{\ullr}[0]{\underline{\xi}}
+
+
+% New: Rauzy extended with FSA
+\newcommand{\rerror}[0]{\operatorname{R-error}}
+\newcommand{\lerror}[0]{\operatorname{L-error}}
+\newcommand{\error}[0]{\operatorname{error}}
+\newcommand{\extr}[0]{\mathcal{G}}
+\newcommand{\gammafs}[0]{\alpha}
+\newcommand{\ogammafs}[0]{\overline{\gammafs}}
+\newcommand{\ugammafs}[0]{\underline{\gammafs}}
+
+
+\DeclareUnicodeCharacter{D7}{\times}            % ×
+\DeclareUnicodeCharacter{393}{\Gamma}           % Γ
+\DeclareUnicodeCharacter{394}{\Delta}           % Δ
+\DeclareUnicodeCharacter{39B}{\Lambda}          % Λ
+\DeclareUnicodeCharacter{3A0}{\Pi}              % Π
+% \DeclareUnicodeCharacter{3A6}{\Phi}             % Φ
+\DeclareUnicodeCharacter{3B1}{\alpha}           % α
+\DeclareUnicodeCharacter{3B2}{\beta}            % β
+\DeclareUnicodeCharacter{3B3}{\gamma}           % γ
+\DeclareUnicodeCharacter{3B4}{\delta}           % δ
+\DeclareUnicodeCharacter{3B5}{\varepsilon}      % ε
+\DeclareUnicodeCharacter{3C6}{\varphi}          % φ
+\DeclareUnicodeCharacter{3B7}{\eta}             % η
+\DeclareUnicodeCharacter{3B8}{\theta}           % θ
+% \DeclareUnicodeCharacter{3B9}{\iota}            % ι
+% \DeclareUnicodeCharacter{3BA}{\kappa}           % κ 
+% \DeclareUnicodeCharacter{3BB}{\lambda}          % λ
+\DeclareUnicodeCharacter{3BC}{\mu}              % μ
+\DeclareUnicodeCharacter{3BD}{\nu}              % ν
+\DeclareUnicodeCharacter{3BE}{\xi}              % ξ
+\DeclareUnicodeCharacter{3C0}{\pi}              % π 
+\DeclareUnicodeCharacter{3C1}{\rho}             % ρ
+\DeclareUnicodeCharacter{3C3}{w}           % σ
+% \DeclareUnicodeCharacter{3C4}{\tau}             % τ
+% \DeclareUnicodeCharacter{3C9}{\omega}           % ω
+% \DeclareUnicodeCharacter{3D5}{\phi}             % ϕ
+\DeclareUnicodeCharacter{2026}{\ldots}          % …
+\DeclareUnicodeCharacter{2112}{\mathcal{L}}     % ℒ
+\DeclareUnicodeCharacter{2113}{\ell}            % ℓ
+\DeclareUnicodeCharacter{2115}{\mathbb{N}}      % ℕ
+% \DeclareUnicodeCharacter{211A}{\mathbb{Q}}      % ℚ
+\DeclareUnicodeCharacter{211D}{\mathbb{R}}      % ℝ
+% \DeclareUnicodeCharacter{212C}{\mathcal{B}}     % ℬ
+\DeclareUnicodeCharacter{2133}{\mathcal{M}}     % ℳ
+\DeclareUnicodeCharacter{2192}{\rightarrow}     % →
+\DeclareUnicodeCharacter{21A6}{\mapsto}         % ↦
+\DeclareUnicodeCharacter{2203}{\exists}         % ∃ 
+% \DeclareUnicodeCharacter{2205}{\varnothing}     % ∅
+\DeclareUnicodeCharacter{2208}{\in}             % ∈
+% \DeclareUnicodeCharacter{2209}{\notin}          % ∉
+\DeclareUnicodeCharacter{220F}{\prod}           % ∏
+\DeclareUnicodeCharacter{2211}{\sum}            % ∑
+% \DeclareUnicodeCharacter{2216}{\setminus}       % ∖
+\DeclareUnicodeCharacter{2218}{\circ}           % ∘
+\DeclareUnicodeCharacter{221E}{\infty}          % ∞
+% \DeclareUnicodeCharacter{2227}{\wedge}          % ∧
+% \DeclareUnicodeCharacter{2229}{\cap}            % ∩
+\DeclareUnicodeCharacter{222A}{\cup}            % ∪
+% \DeclareUnicodeCharacter{223C}{\sim}            % ∼
+\DeclareUnicodeCharacter{2254}{\vcentcolon=}    % ≔ 
+\DeclareUnicodeCharacter{225C}{\triangleq}      % \coloneqq
+\DeclareUnicodeCharacter{2260}{\neq}            % ≠ 
+\DeclareUnicodeCharacter{2261}{\equiv}          % ≡
+\DeclareUnicodeCharacter{2282}{\subset}         % ⊂
+% \DeclareUnicodeCharacter{2283}{\supset}         % ⊃
+\DeclareUnicodeCharacter{2286}{\subseteq}       % ⊆ 
+% \DeclareUnicodeCharacter{2287}{\supseteq}       % ⊇ 
+% \DeclareUnicodeCharacter{2288}{\nsubseteq}      % ⊈
+% \DeclareUnicodeCharacter{2289}{\nsupseteq}
+\DeclareUnicodeCharacter{228A}{\subsetneq}      % ⊊
+% \DeclareUnicodeCharacter{228B}{\supsetneq}
+% \DeclareUnicodeCharacter{228E}{\uplus}          % ⊎ 
+% \DeclareUnicodeCharacter{2291}{\sqsubseteq}     % ⊑
+% \DeclareUnicodeCharacter{22C3}{\bigcup}         % ⋃
+\DeclareUnicodeCharacter{22C5}{\cdot}           % ⋅
+\DeclareUnicodeCharacter{22EF}{\cdots}          % ⋯
+\DeclareUnicodeCharacter{2308}{\lceil}          % ⌈ 
+\DeclareUnicodeCharacter{2309}{\rceil}          % ⌉
+\DeclareUnicodeCharacter{230A}{\lfloor}         % ⌊
+\DeclareUnicodeCharacter{230B}{\rfloor}         % ⌋
+\DeclareUnicodeCharacter{27E8}{\langle}         % ⟨
+\DeclareUnicodeCharacter{27E9}{\rangle}         % ⟩
+% \DeclareUnicodeCharacter{2A04}{\biguplus}       % ⨄
+\DeclareUnicodeCharacter{2A7D}{\leqslant}       % ⩽
+\DeclareUnicodeCharacter{2A7E}{\geqslant}       % ⩾
+
+\usepackage[backgroundcolor=orange!20, textcolor={black}, textsize=tiny]{todonotes}
+\definecolor{veroeditcolor}{RGB}{255,210,210}
+\definecolor{oliviereditcolor}{RGB}{150,200,55}
+\definecolor{santieditcolor}{RGB}{210,210,255}
+\newcommand{\sidesanti}[1]{\todo[backgroundcolor=santieditcolor, size=\tiny]{{\bf S:} #1}}
+\newcommand{\santi}[1]{\todo[inline,color=santieditcolor, size=\footnotesize]{{\bf S:} #1}}
+\newcommand{\sidevero}[1]{\todo[backgroundcolor=veroeditcolor, size=\tiny]{{\bf V:} #1}}
+\newcommand{\vero}[1]{\todo[inline,color=veroeditcolor, size=\footnotesize]{{\bf V:} #1}}
+\newcommand{\sideolivier}[1]{\todo[backgroundcolor=oliviereditcolor, size=\tiny]{{\bf O:} #1}}
+\newcommand{\olivier}[1]{\todo[inline,color=oliviereditcolor, size=\footnotesize]{{\bf O:} #1}}
+
+
+\begin{document}
+
+\section{Known definitions}
+\paragraph{Rauzy dimension}
+Let $\B=\{0,1\}$. For $w\in\B^*$, the length of $w$ is notated $|w|$, and
+we use $w[i]$ to denote the bit of in position $i$, where the positions of
+$w$ are numbered $0,\dots,|w|-1$. For a finite or infinite sequence $w$ of
+symbols in $\B$ we use $w[i:j]$ to denote the subsequence of $w$ from
+position $i$ to position $j$, and we use left and/or right round bracket to
+exclude  the extremes. For each positive integer $ℓ ⩾ 1$ and for each
+word~$w∈\B^*$, the Rauzy functions  $\betarl(w)$ and $\gammarl(w)$ are
+defined by
+% \olivier{In the following definitions, the summations are used to count
+%   the number of mismatches, as explained in the paragraph below.  I would
+%   prefer a more explicit definitions like
+%   \begin{align*}
+%     \betar_ℓ(w) & = \frac{1}{|w|}\min_{f : A^ℓ → A}\#\{i : w[i] ≠ f(w[i+1:i+ℓ])\} \\
+%     \gammar_ℓ(w) & = \frac{1}{|w|}\min_{f : A^ℓ → A}\#\{i : w[i] ≠ f(w[i-ℓ:i-1])\}
+%   \end{align*}
+% }
+% \santi{OK! I think we should put the range of the $i$, namely
+%   \begin{align*}
+%     \betar_ℓ(w) & = \frac{1}{|w|}\min_{f : A^ℓ → A}\#\{i \in\{0,\dots,|w|-\ell-1\}: w[i] ≠ f(w[i+1:i+ℓ])\} \\
+%     \gammar_ℓ(w) & = \frac{1}{|w|}\min_{f : A^ℓ → A}\#\{i \in\{\ell,\dots,|w|-1\} : w[i] ≠ f(w[i-ℓ:i-1])\}
+%   \end{align*}
+%   }
+% \begin{align*}
+%   \betarl(w) & \coloneqq \min_{f:\B^ℓ → \B} \frac{1}{|w|}
+%                 ∑_{i=0}^{|w|-ℓ-1} (1-δ_{w[i],f(w[i+1:i+ℓ])}) \\
+%   \gammarl(w) & \coloneqq \min_{f:\B^ℓ → \B} \frac{1}{|w|}
+%                 ∑_{i=0}^{|w|-ℓ-1}(1-δ_{f(w[i:i+ℓ)),w[i+ℓ]}), 
+% \end{align*}
+% \sidesanti{I put Olivier's definition but I added the range of $i$. Please
+%   check}
+% \sideolivier{I checked range of~$i$}
+\begin{align*}
+    \betar_ℓ(w) & \coloneqq \frac{1}{|w|}\min_{f : \B^ℓ → \B} \lerror_f(w)\\
+    \gammar_ℓ(w) & \coloneqq \frac{1}{|w|}\min_{f : \B^ℓ → \B} \rerror_f(w),
+\end{align*}
+where
+\begin{align*}
+\lerror_f(w) & \coloneqq \#\bigl\{i : w[i] ≠ f(w(i:i+ℓ])\big\},\\
+\rerror_f(w) & \coloneqq \#\big\{i  : w[i] ≠ f(w[i-ℓ:i)\big\}
+\end{align*}
+and in the first definition the range of $i$ is $\{0,\dots,|w|-\ell-1\}$ and in the second one is $\{\ell,\dots,|w|-1\}$. We call such $f$ an $\ell$-block predictor.
+Therefore, the summation gives the number of mismatches
+between the symbol at position~$i$ (respectively at position $i+ℓ$) and
+the symbol given by the function~$f$ applied to the factor of length~$ℓ$
+after (respectively before) position~$i$. 
+
+Rauzy extends these definitions
+to $\ubetarl,\obetarl,\ubetar,\obetar:\B^ℕ→[0,1/2]$ and
+$\ugammarl,\ogammarl,\ugammar,\ogammar:\B^ℕ→[0,1/2]$,
+\begin{align*}
+  \ubetarl(x) \coloneqq \liminf_{n → ∞}\betarl(x[0:n))
+  & \quad\text{and}\quad
+  \obetarl(x) \coloneqq \limsup_{n → ,∞}\betarl(x[0:n)), 
+  \\
+  \ubetar(x) \coloneqq \lim_{ℓ → ∞}\ubetarl(x)
+  & \quad\text{and}\quad
+  \obetar(x) \coloneqq \lim_{ℓ → ∞}\obetarl(x), 
+  \\
+  \ugammarl(x) \coloneqq \liminf_{n → ∞}\gammarl(x[0:n))
+  & \quad\text{and}\quad
+  \ogammarl(x) \coloneqq \limsup_{n → ∞}\gammarl(x[0:n)), 
+  \\
+  \ugammar(x) \coloneqq \lim_{ℓ → ∞}\ugammarl(x)
+  & \quad\text{and}\quad
+  \ogammar(x) \coloneqq \lim_{ℓ → ∞}\ogammarl(x).
+\end{align*}
+These four limits exist because $\ubetarl(x)$, $\obetarl(x)$,
+$\ugammarl(x)$ and $\ogammarl(x)$ are decreasing as functions in~$ℓ$
+while~$x$ is fixed. 
+%
+
+\paragraph{Finite state predictor}
+
+A {\em predictor} is a function~$π$ from $\B^* × \B$
+to~$[0, 1]$ such that $π(w,0) + π(w,1) = 1$ for each  word
+$w ∈ \B^*$.  A predictor is a 
+{\em finite-state predictor} if there is a deterministic finite-state
+automaton~$A$ satisfying the following condition.  For each word~$w$, the
+values $π(w,0)$ and $π(w,1)$ are fully determined by the state reached by
+reading~$w$ in~$A$ from the initial state.  This means that if the states
+reached by reading $w$ and~$w'$ in~$A$ are equal, then $π(w,0) = π(w',0)$
+and $π(w,1) = π(w',1)$.
+
+The {\em cumulative log-loss}~$\llrpi(w)$ of the predictor~$π$
+on a word~$w$ is defined by
+\begin{displaymath}
+  \llrpi(w) \coloneqq ∑_{i = 0}^{|w|-1} \log \frac{1}{π(w[0:i),w[i])}.
+\end{displaymath}
+
+Let $Π$ be the set of all finite-state predictors.  Let $Π_k$ be the set
+of predictors computed by a finite-state automaton with at most $k$
+states and such that for each pair $(w,b)$ in $\B^* × \B$,
+the value $π(w,b)$ belongs to $\{ i 2^{-k} : 0 ⩽ i ⩽ 2^k\}$.  Note that the
+set $Π_k$ is finite.
+
+The \emph{lower} and \emph{upper} cumulative log-loss of a
+sequence~$x∈\B^ℕ$ are respectively defined as follows,
+\begin{align*}
+  \ullr(x) & \coloneqq \inf_{π ∈ Π} \liminf_{n → ∞} \frac{\llrpi(x[0:n))}{n}
+   \\
+  \ollr(x) & \coloneqq \inf_{π ∈ Π} \limsup_{n → ∞} \frac{\llrpi(x[0:n))}{n}.
+\end{align*}
+
+We show that predictors are merely a different presentation of measures
+and gales. More precisely, we show that there is a one-to-one
+correspondence between gales and predictors.  Let $s$ be a real number
+and $\mu^{(s)}$ be an $s$-gale where $μ$ is a measure such that
+$μ(\emptyword) = 1$.  Consider the
+predictor~$π: \B^* × \B → [0,1]$ defined as follows for
+each $w ∈ \B^*$ and each $b ∈ \B$,
+\begin{displaymath}
+  π(w,b) \coloneqq
+  \begin{cases}
+    μ(wb)/μ(w) & \text{if $μ(w) > 0$} \\
+    1/2 &  \text{if $μ(w) = 0$.}
+  \end{cases}
+\end{displaymath}
+Conversely, for a given predictor~$π$, a measure~$μ$ can be defined
+inductively on the length of the word 
+by
+\begin{displaymath}
+  μ(\emptyword) \coloneqq 1, \quad
+  μ(w0) \coloneqq π(w,0)μ(w) \quad \text{ and } \quad μ(w1) \coloneqq π(w,1)μ(w).
+\end{displaymath}
+The measure~$μ$ and the predictor~$π$ are related by the following
+identity.  For every integer $n ⩾ 1$,
+\begin{displaymath}
+  \llrpi(x[0:n)) + \log \mu^{(s)}(x[0:n)) = sn.
+\end{displaymath}
+This formula implies the following identities that were already pointed
+in~\cite{Bourke05}.
+\begin{lemma} \label{lem:galespred}
+  For every $x ∈ \B^ℕ$, $\udim(x) = \ullr(x)$ and $\odim(x) =
+  \ollr(x)$.
+\end{lemma}
+
+\section{New definition: Finite State Guesser}
+
+\paragraph{Finite state guesser}
+
+A {\em finite state guesser} is a tuple $G = ⟨ Q,q_0\B,δ,g⟩$, where $⟨Q,q_0,\B,δ⟩$ is a deterministic finite state automaton and $g:Q\to\B$. For $w\in\B^*$, we say that $G$ {\em guesses $w$} to $b\in\B$ if $\delta^*(q_0,w)=q$ and $g(q)=b$, and we notate it as $G(w)=b$.
+
+Let $\extr$ be the set of all finite-state guesser and let $\extr_k$ be the set
+of guesser of at most $k$ states.
+
+We define an analogous of $\gammar$ as follows:
+\begin{align*}
+    \gammafs_k(w) & \coloneqq \frac{1}{|w|}\min_{G\in\extr_k} \error_G(w),
+\end{align*}
+where
+\begin{align*}
+\error_G(w) & \coloneqq \#\big\{i  : w[i] ≠ G(w[0:i))\big\}
+\end{align*}
+and the range of $i$ is $\{0,\dots,|w|-1\}$. 
+
+
+We extend these definitions
+to $\ugammafs_k,\ogammafs_k,\ugammafs,\ogammafs:\B^ℕ→[0,1/2]$,
+\begin{align*}
+  \ugammafs_k(x) \coloneqq \liminf_{n → ∞}\gammafs_k(x[0:n))
+  & \quad\text{and}\quad
+  \ogammafs_k(x) \coloneqq \limsup_{n → ∞}\gammafs_k(x[0:n)), 
+  \\
+  \ugammafs(x) \coloneqq \lim_{k → ∞}\ugammafs_k(x)
+  & \quad\text{and}\quad
+  \ogammafs(x) \coloneqq \lim_{k → ∞}\ogammafs_k(x).
+\end{align*}
+
+Question: are these true?
+\begin{align*}
+\ugammafs(x)&=\inf_{G\in\extr}\liminf_{n → ∞}\error_G(x[0:n))/n
+\\
+\ogammafs(x)&=\inf_{G\in\extr}\limsup_{n → ∞}\error_G(x[0:n))/n
+\end{align*}
+
+
+We know $\ogammafs\leq\ogammar$ and $\ugammafs\leq\ugammar$. Are they equal? 
+
+\bigskip
+
+Rauzy showed that $\ugammar(x)=1/2$ iff $x$ is normal. A guesser can also be seen as a selector. Fix a guesser $G = ⟨ Q,q_0,\B,δ,g⟩$ and a normal sequence $x\in\B^\N$. By the Agafonov Theorem, the subsequence of $x$ selected by $G$ when $g(q)=1$ is normal, and the same with the subsequence of $x$ selected by $G$ when $g(q)=0$. Then  $\ugammar(x)=1/2$ implies $\ugammafs(x)=1/2$. Since $\ugammafs\leq\ugammar$, we conclude $\ugammar(x)=1/2$ iff $\ugammafs(x)=1/2$.
+
+\bigskip
+
+$\ogammafs(x)=0$ implies $\ogammar(x)=0$?
+
+\section{Idea for showing that $\ogammar\leq\ogammafs$}
+
+
+Fix a guesser $G = ⟨ Q,q_0,\B,δ,g⟩$ and a sequence $x\in\B^\N$. Let $q_{i+1}=\delta(q_i,x[i])$ for $i\geq 0$. For $w\in\B^*$, and $n\geq |w|$ let us define the empirical distributions
+\begin{align*}
+F_n(q|w)&=\frac{|\{i\in\{|w|,\dots,n\}:q_i=q,x[i-|w|:i-1]=w\}|}{|\{i\in\{|w|,\dots,n\}:x[i-|w|:i-1]=w\}|}
+\\
+F_n(q,q'|w)&=\frac{|\{i\in\{|w|,\dots,n\}:q_i=q,q_{i+1}=q',x[i-|w|:i-1]=w\}|}{|\{i\in\{|w|,\dots,n\}:x[i-|w|:i-1]=w\}|}
+\end{align*}
+in both cases if the denominator is not zero, or 0 otherwise. 
+
+Suppose that the following limit exists for every $w\in\B^*$ and $q,q'\in Q$: 
+$$
+F(q,q'|w)=\lim_nF_n(q,q'|w).
+$$
+For each $w\in\B^*$ we can think of a Markov chain $A_w$ with states $Q$ and transition probabilities from $q$ to $q'$ given by $F(q,q'|w)$. Furthermore, suppose that each $A_w$ has a stationary distribution $\pi_w$ so that 
+\begin{equation}\label{eq:ergodicMC}
+\pi_w(q)=\lim_nF_n(q|w). 
+\end{equation}
+
+
+Let $E_n(q)$ be the empirical probability of state $q$ guessing incorrectly along $x$:
+\begin{align*}
+E_n(q)&=\frac{|\{i<n:q_i=q,g(q_i)\neq x[i+1]|}{|\{i<n:q_i=q\}|}
+\\
+E(q)&=\limsup_nE_n(q)
+\end{align*}
+where the first equation equals 0 if the denominator is zero. 
+
+Let $\epsilon$ be the empty string. Then
+\begin{equation}\label{eq:errorG}
+\limsup_n\frac{\error_G(x[0:n))}{n}=\sum_{q\in Q}\pi_\epsilon(q)E(q).
+\end{equation}
+Define the Rauzy's $\ell$-block predictor $f_\ell:\B^\ell\to\B$ as follows:
+$$
+f_\ell(w)=
+  \begin{cases}
+  0 & \mbox{if }\sum_{q\in Q,g(q)=0}\pi_w(q)\geq 1/2\\
+  1 & \mbox{otherwise}
+  \end{cases}
+$$
+
+Using \eqref{eq:ergodicMC} one would like to prove that for every $\varepsilon>0$ and any large enough $\ell$ we have
+\begin{equation}\label{eq:errorf}
+\limsup_n\frac{\rerror_{f_\ell}(x[0:n))}{n} \leq \sum_{q\in Q}\pi_\epsilon(q)E(q) + \varepsilon.
+\end{equation}
+
+From \eqref{eq:errorG} and \eqref{eq:errorf} we conclude that $f_\ell$ predicts almost as good as $G$ along $x$.
+
+% Now for large enough $\ell$ and any $w\in\B^\ell$ we have $\pi(q|w)\approx\pi_\epsilon(q)$.
+
+
+\end{document}
+---------------  ---------------  ---------------  ---------------  ---------------  ---------------
+
+
+Let $A$ be a bit emitting Markov chain with state space $Q$, transitions given by stochastic matrices $P^{(0)}$ and $P^{(1)}$ corresponding to emissions 0 and 1 respectively, and stationary distribution $\pi$. We define the measure $\mu$ on sets of $\B^\N$ as follows: 
+\[
+\mu([w]) = \sum_{q_1, q_2, \dots, q_{|w|} \in Q} \pi(q_1) \prod_{j=1}^{|w|-1} P^{(w(j))}_{q_j q_{j+1}}
+\]
+where $[w]$ is the cylinder of $w\in\B^*$.
+
+A binary sequence $x\in\B^\N$ is called generic for $A$, if for every $w\in\B^*$, the  frequency of $w$ in $x$ converges to the probability assigned to the cylinder set $[w]$ under the measure $\mu$:
+\[
+\lim_{n \to \infty} \frac{\occ{x[0:n)}{w}}{n} = \mu([w])
+\]
+
+
+---------------  ---------------  ---------------  ---------------  ---------------  ---------------
+
+
+\end{document}
